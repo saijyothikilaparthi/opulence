@@ -148,29 +148,33 @@
     @media (prefers-reduced-motion: reduce) {
       .announcement-flip-inner { transition: none; }
     }
+    /* Hero brand name: dark-gold text with a light sweep passing across it */
+    .brand-shine {
+      color: #9E8246;
+      background: linear-gradient(110deg, #7A6233 0%, #9E8246 38%, #EAD49C 50%, #9E8246 62%, #7A6233 100%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brand-shine 4.5s ease-in-out infinite;
+    }
+    @keyframes brand-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+    @media (prefers-reduced-motion: reduce) { .brand-shine { animation: none; } }
+    /* Gifting suites: all cards share one style; the "featured" look (gold border + shadow) sits on the wide card.
+       Desktop: card 1 is wide by default; the hovered/focused card takes the wide slot and card 1 shrinks to match the others.
+       Selectors are kept more specific than Tailwind CDN classes, which are injected after this block. */
+    .suites .suite { transition: flex-grow 0.5s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+    .suites .suite:first-child { border-color: #B39761; box-shadow: 0 10px 24px -10px rgba(26, 24, 22, 0.25); }
+    @media (min-width: 1280px) {
+      .suites .suite { flex: 1 1 0; min-width: 0; }
+      .suites .suite:first-child { flex-grow: 2; }
+      .suites:has(.suite:hover, .suite:focus-within) .suite { flex-grow: 1; border-color: #E9E0D1; box-shadow: 0 1px 2px rgba(26, 24, 22, 0.05); }
+      /* :is() keeps this at equal specificity to the reset above, so source order lets it win */
+      .suites:has(.suite:hover, .suite:focus-within) .suite:is(:hover, :focus-within) { flex-grow: 2; border-color: #B39761; box-shadow: 0 10px 24px -10px rgba(26, 24, 22, 0.25); }
+    }
+    @media (prefers-reduced-motion: reduce) { .suites .suite { transition: none; } }
   </style>
 </head>
 <body class="bg-[#FAF7F2] text-[#1A1816] font-sans antialiased selection:bg-gold selection:text-white overflow-x-hidden">
-
-  <!-- TOP LUXURY DISPATCH BAR -->
-  <div class="w-full bg-[#FAF7F2] border-b border-[#E9E0D1]/80 py-2 px-4 sm:px-6 lg:px-8 text-ash z-50 relative">
-    <div class="max-w-[1240px] mx-auto w-full flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5 text-[11px] font-mono tracking-widest uppercase truncate">
-        <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
-        <span class="font-medium text-charcoal truncate">Bespoke Gifting Studio</span>
-        <span class="text-[#DCD2C2] hidden md:inline">·</span>
-        <span class="hidden md:inline text-ash font-light lowercase first-letter:uppercase">Lead time: 3 months for curated commissions</span>
-      </div>
-      <div class="flex items-center gap-4 text-[11px] font-mono shrink-0">
-        <span class="hidden lg:inline text-ash/80 tracking-wider">Pan-India Delivery</span>
-        <span class="text-[#DCD2C2] hidden lg:inline">·</span>
-        <a href="tel:+918106489375" class="hover:text-gold transition-colors flex items-center gap-1.5 font-medium text-charcoal touch-target py-1">
-          <span class="material-symbols-outlined text-[14px] text-gold">call</span>
-          <span>+91 81064 89375</span>
-        </a>
-      </div>
-    </div>
-  </div>
 
   <!-- MAIN NAVIGATION (Sticky & Mobile Responsive) -->
   <header class="w-full bg-[#FAF7F2]/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E9E0D1] transition-all duration-300">
@@ -326,14 +330,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <!-- Hero Text (col-span 6) -->
         <div class="lg:col-span-6 space-y-4 sm:space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#E9E0D1] text-[11px] font-mono tracking-wider uppercase text-gold-dark font-medium shadow-xs">
-            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-            <span>BESPOKE GIFTING STUDIO · CURATED HAMPERS</span>
-          </div>
-
-          <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl text-charcoal font-normal leading-[1.1] sm:leading-[1.08] tracking-tight">
-            Thoughtfully Curated.<br/>
-            <span class="italic font-normal text-gold-dark">Entirely Yours.</span>
+          <!-- padding keeps script flourishes inside the clipped gradient box -->
+          <p class="brand-shine inline-block font-serif italic font-semibold text-6xl sm:text-8xl leading-none tracking-tight py-1 pr-3">Opulence</p>
+          <h1 class="!mt-1 font-serif text-[1.75rem] sm:text-[2.75rem] md:text-[3.25rem] text-charcoal font-normal leading-[1.1] sm:leading-[1.08] tracking-tight">
+            Thoughtfully Curated.
           </h1>
 
           <p class="text-charcoal-muted text-sm sm:text-lg leading-relaxed max-w-xl font-light">
@@ -348,9 +348,6 @@
             </a>
             <button type="button" onclick="openEnquiryModal()" class="px-7 py-3.5 sm:py-4 bg-white border border-[#DCD2C2] text-charcoal text-xs font-mono uppercase tracking-wider hover:border-charcoal hover:bg-[#FAF7F2] transition-colors text-center font-medium touch-target flex items-center justify-center cursor-pointer">
               Order a Hamper
-            </button>
-            <button type="button" onclick="openEnquiryModal()" class="px-5 py-3 text-xs font-mono text-ash hover:text-charcoal uppercase tracking-wider transition-colors text-center touch-target flex items-center justify-center">
-              Discuss a Brief
             </button>
           </div>
 
@@ -440,7 +437,6 @@
             <!-- Progress & Controls Row -->
             <div class="mt-2.5 sm:mt-3 py-2 px-3 bg-[#F7F3EB] border border-[#E9E0D1] flex flex-row items-center justify-between gap-2 text-xs font-mono">
               <div class="flex items-center gap-2">
-                <span class="hidden sm:inline text-ash text-[11px]">Archived Work:</span>
                 <div class="flex items-center gap-1.5" id="carouselDots">
                   <button type="button" class="carousel-dot w-6 h-2 bg-gold transition-all" data-index="0" aria-label="Jump to slide 1"></button>
                   <button type="button" class="carousel-dot w-2.5 h-2 bg-[#DCD2C2] hover:bg-gold/60 transition-all" data-index="1" aria-label="Jump to slide 2"></button>
@@ -451,7 +447,7 @@
                 </div>
               </div>
               <div class="flex items-center justify-end">
-                <a href="#work" class="text-gold-dark font-serif italic text-xs sm:text-sm hover:underline">Explore Full Archive →</a>
+                <a href="#work" class="text-gold-dark font-serif italic text-xs sm:text-sm hover:underline">Explore →</a>
               </div>
             </div>
           </div>
@@ -466,11 +462,6 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <!-- Left: Dynamic Copy -->
         <div class="lg:col-span-5 space-y-4 sm:space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#E9E0D1] text-[11px] font-mono tracking-wider uppercase text-gold-dark font-medium shadow-xs">
-            <span class="w-2 h-2 rounded-full bg-gold inline-block animate-pulse shrink-0"></span>
-            <span id="announcementLiveBadge">ANNOUNCEMENTS</span>
-          </div>
-
           <div id="announcementType" class="text-[11px] font-mono uppercase tracking-wider text-gold-dark">Current Event</div>
 
           <h2 id="announcementHeading" class="font-serif text-3xl sm:text-4xl md:text-5xl text-charcoal font-normal leading-[1.1] tracking-tight">Bespoke Hampers in Full Bloom</h2>
@@ -600,26 +591,24 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-        <!-- Category 1: Corporate Gifting (Dominant 6-cols) -->
-        <div class="lg:col-span-12 xl:col-span-6 bg-white border-2 border-gold/40 p-5 sm:p-8 flex flex-col justify-between shadow-md relative group hover:border-gold transition-all duration-300">
-          <div class="space-y-4 sm:space-y-5">
+      <div class="suites grid grid-cols-1 lg:grid-cols-12 xl:flex gap-6 sm:gap-8 items-stretch">
+        <!-- Category 1: Corporate Gifting (wide by default; same card style as 2 & 3) -->
+        <div class="suite lg:col-span-12 xl:col-span-6 bg-white border border-[#E9E0D1] p-5 sm:p-6 flex flex-col justify-between shadow-sm group hover:border-gold">
+          <div class="space-y-4">
             <div class="flex items-center justify-between text-xs font-mono">
-              <span class="px-2.5 py-1 bg-gold/10 text-gold-dark font-medium uppercase tracking-wider text-[10px] sm:text-xs">CATEGORY 01</span>
-              <span class="text-ash text-[11px]">Institutional & Executive</span>
+              <span class="text-gold-dark font-medium uppercase tracking-wider text-[10px] sm:text-xs">Corporate Gift</span>
+              <span class="text-ash text-[11px] text-right">Institutional & Executive</span>
             </div>
-            <div class="overflow-hidden aspect-[16/9] border border-[#E9E0D1]">
-              <img src="assets/work/buddha-box.jpg" onerror="this.onerror=null; this.src='assets/hamper-full.jpg';" alt="Opulence Corporate Gift Hamper" class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"/>
+            <div class="overflow-hidden aspect-[16/9] xl:aspect-auto xl:h-[300px] border border-[#E9E0D1]">
+              <img src="assets/work/buddha-box.jpg" onerror="this.onerror=null; this.src='assets/hamper-full.jpg';" alt="Opulence Corporate Gift Hamper" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
             </div>
-            <div>
-              <h3 class="font-serif text-xl sm:text-3xl text-charcoal mt-2 mb-2 font-normal">Corporate Gifting</h3>
-              <p class="text-charcoal-muted text-xs sm:text-base leading-relaxed font-light">
-                Thoughtfully curated hampers for clients, employees, partners, events, and business milestones. Personalise packaging, ribbons, and message cards with your brand identity.
-              </p>
-            </div>
+            <h3 class="font-serif text-xl sm:text-2xl text-charcoal font-normal">Corporate Gifting</h3>
+            <p class="text-charcoal-muted text-xs sm:text-sm leading-relaxed font-light">
+              Thoughtfully curated hampers for clients, employees, partners, events, and business milestones. Personalise packaging, ribbons, and message cards with your brand identity.
+            </p>
           </div>
-          <div class="pt-5 mt-5 border-t border-[#E9E0D1] flex flex-col sm:flex-row sm:items-center sm:justify-end gap-3">
-            <a href="corporate.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-charcoal text-white text-xs font-mono uppercase tracking-wider hover:bg-gold transition-colors font-medium touch-target">
+          <div class="pt-5 mt-4 border-t border-[#E9E0D1]">
+            <a href="corporate.html" class="inline-flex items-center gap-1.5 text-xs font-mono text-gold-dark uppercase tracking-wider font-semibold hover:text-charcoal transition-colors touch-target">
               <span>Explore Corporate Gifting</span>
               <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
             </a>
@@ -627,13 +616,13 @@
         </div>
 
         <!-- Category 2: Celebrations & Bulk Gifting -->
-        <div class="lg:col-span-6 xl:col-span-3 bg-white border border-[#E9E0D1] p-5 sm:p-6 flex flex-col justify-between shadow-sm group hover:border-gold transition-colors">
+        <div class="suite lg:col-span-6 xl:col-span-3 bg-white border border-[#E9E0D1] p-5 sm:p-6 flex flex-col justify-between shadow-sm group hover:border-gold">
           <div class="space-y-4">
             <div class="flex items-center justify-between text-xs font-mono">
-              <span class="text-gold-dark font-medium uppercase tracking-wider text-[10px] sm:text-xs">CATEGORY 02</span>
+              <span class="text-gold-dark font-medium uppercase tracking-wider text-[10px] sm:text-xs">Gatherings</span>
               <span class="text-ash text-[11px]">Gatherings</span>
             </div>
-            <div class="overflow-hidden aspect-[4/3] border border-[#E9E0D1]">
+            <div class="overflow-hidden aspect-[4/3] xl:aspect-auto xl:h-[300px] border border-[#E9E0D1]">
               <img src="assets/work/cookie-tubs-boxed.jpg" onerror="this.onerror=null; this.src='assets/hamper-tray.jpg';" alt="Opulence-sealed cookie tubs packed for a bulk order" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
             </div>
             <h3 class="font-serif text-xl sm:text-2xl text-charcoal font-normal">Celebrations & Bulk Gifting</h3>
@@ -650,13 +639,13 @@
         </div>
 
         <!-- Category 3: Individual Hampers -->
-        <div class="lg:col-span-6 xl:col-span-3 bg-white border border-[#E9E0D1] p-5 sm:p-6 flex flex-col justify-between shadow-sm group hover:border-gold transition-colors">
+        <div class="suite lg:col-span-6 xl:col-span-3 bg-white border border-[#E9E0D1] p-5 sm:p-6 flex flex-col justify-between shadow-sm group hover:border-gold">
           <div class="space-y-4">
             <div class="flex items-center justify-between text-xs font-mono">
-              <span class="text-gold-dark font-medium uppercase tracking-wider text-[10px] sm:text-xs">CATEGORY 03</span>
+              <span class="text-gold-dark font-medium uppercase tracking-wider text-[10px] sm:text-xs">Individual</span>
               <span class="text-ash text-[11px]">Intimate</span>
             </div>
-            <div class="overflow-hidden aspect-[4/3] border border-[#E9E0D1]">
+            <div class="overflow-hidden aspect-[4/3] xl:aspect-auto xl:h-[300px] border border-[#E9E0D1]">
               <img src="assets/work/lavender-birthday-box.jpg" onerror="this.onerror=null; this.src='assets/hamper-florals.jpg';" alt="Individual personalized hamper" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
             </div>
             <h3 class="font-serif text-xl sm:text-2xl text-charcoal font-normal">Individual Hampers</h3>
@@ -2017,7 +2006,6 @@
         const category = ({ upcoming_event: 'Upcoming Event', offer: 'Offer', announcement: 'Announcement' }[a.category] || 'Current Event');
         const label = a.event ? `${status} · ${esc(a.event)}` : status;
 
-        setText('announcementLiveBadge', label);
         setText('announcementType', category);
         setText('announcementHeading', title);
         setText('announcementEvent', a.event ? esc(a.event) : '');
