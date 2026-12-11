@@ -45,88 +45,6 @@ class EnquiryCreate(BaseModel):
         return v
 
 
-class EnquiryResponse(BaseModel):
-    id: int
-    enquiry_type: str
-    name: str
-    phone: str
-    status: str
-    message: str
-
-
-class CategoryCreate(BaseModel):
-    name: str = Field(..., min_length=1, max_length=100)
-    slug: Optional[str] = Field(None, max_length=100)
-    description: Optional[str] = None
-    image_url: Optional[str] = None
-
-
-class CategoryResponse(BaseModel):
-    id: int
-    name: str
-    slug: str
-    description: Optional[str] = None
-    image_url: Optional[str] = None
-    is_active: bool
-
-
-class ProductCreate(BaseModel):
-    category_id: Optional[int] = None
-    name: str = Field(..., min_length=1, max_length=150)
-    description: Optional[str] = None
-    price: Optional[float] = Field(None, ge=0)
-    image_url: Optional[str] = None
-
-
-class ProductResponse(BaseModel):
-    id: int
-    category_id: Optional[int] = None
-    name: str
-    description: Optional[str] = None
-    price: Optional[float] = None
-    image_url: Optional[str] = None
-    is_active: bool
-
-
-class HamperSizeCreate(BaseModel):
-    name: str = Field(..., min_length=1, max_length=100)
-    max_items: int = Field(..., ge=1)
-    description: Optional[str] = None
-
-
-class HamperSizeResponse(BaseModel):
-    id: int
-    name: str
-    max_items: int
-    description: Optional[str] = None
-    is_active: bool
-
-
-class HamperItemCreate(BaseModel):
-    product_id: int
-    quantity: int = Field(1, ge=1)
-
-
-class HamperCreate(BaseModel):
-    size_id: Optional[int] = None
-    name: str = Field(..., min_length=1, max_length=150)
-    description: Optional[str] = None
-    price: Optional[float] = Field(None, ge=0)
-    image_url: Optional[str] = None
-    items: Optional[list[HamperItemCreate]] = None
-
-
-class HamperResponse(BaseModel):
-    id: int
-    size_id: Optional[int] = None
-    name: str
-    description: Optional[str] = None
-    price: Optional[float] = None
-    image_url: Optional[str] = None
-    is_active: bool
-    items: Optional[list[dict]] = None
-
-
 class OrderCreate(BaseModel):
     source: Optional[str] = Field("offline", max_length=50)  # whatsapp, instagram, offline
     enquiry_id: Optional[int] = None
@@ -144,18 +62,3 @@ class OrderCreate(BaseModel):
     payment_status: Optional[str] = Field("unpaid", max_length=30)  # unpaid, partial, paid
     details: Optional[str] = None
     notes: Optional[str] = None
-
-
-class OrderResponse(BaseModel):
-    id: int
-    source: str
-    customer_name: str
-    phone: str
-    status: str
-
-
-class GalleryCreate(BaseModel):
-    title: Optional[str] = Field(None, max_length=150)
-    category: Optional[str] = Field(None, max_length=100)
-    image_url: str
-    description: Optional[str] = None

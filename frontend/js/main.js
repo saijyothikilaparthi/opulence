@@ -29,11 +29,6 @@
     toggle.setAttribute('aria-label', 'Open menu');
   }
 
-  /* ---------------- Fetch Active Banner / Announcement ---------------- */
-  function loadActiveBanner() {
-    // Banner functionality removed as requested
-  }
-  loadActiveBanner();
 
   /* ---------------- Fetch Carousel Gallery ---------------- */
   function loadCarouselGallery() {

@@ -11,7 +11,7 @@ load_dotenv()
 
 from app.auth import admin_auth_middleware
 from app.database import init_db
-from app.routers import admin_auth, enquiries, categories, products, hampers, orders, gallery, announcements
+from app.routers import admin_auth, enquiries, orders, gallery, announcements
 
 
 @asynccontextmanager
@@ -58,9 +58,6 @@ async def log_unknown_api_probes(request, call_next):
 
 app.include_router(admin_auth.router)
 app.include_router(enquiries.router)
-app.include_router(categories.router)
-app.include_router(products.router)
-app.include_router(hampers.router)
 app.include_router(orders.router)
 app.include_router(gallery.router)
 app.include_router(announcements.router)
