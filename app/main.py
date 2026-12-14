@@ -82,7 +82,9 @@ def admin_console_redirect():
     return RedirectResponse(url="/admin", status_code=301)
 
 
-@app.get("/health", include_in_schema=False)
+# HEAD is allowed too: uptime pingers (UptimeRobot, cron-job.org, etc.) often
+# send HEAD, and a 404 makes them report failures and disable the keep-alive job.
+@app.api_route("/health", methods=["GET", "HEAD"], include_in_schema=False)
 def health_check():
     return {"status": "ok"}
 

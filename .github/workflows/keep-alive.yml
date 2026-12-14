@@ -1,0 +1,57 @@
+name: Keep-alive ping
+
+# Backup keep-alive for the Render free-tier web service.
+# Primary method is an external pinger (cron-job.org / UptimeRobot) — see README
+# or the deployment notes. This workflow is a fallback because GitHub's
+# scheduler is often 5–20 minutes late and disables schedules after 60 days
+# of repository inactivity.
+
+on:
+  schedule:
+    # Every 10 minutes. Render free instances sleep after ~15 min idle.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping Render health endpoint
+        env:
+          # Set this in: Settings → Secrets and variables → Actions → Variables
+          # Example value: https://your-app.onrender.com
+          RENDER_URL: ${{ vars.RENDER_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RENDER_URL:-}" ]; then
+            echo "::error::Repository variable RENDER_URL is not set."
+            echo "Add it under Settings → Secrets and variables → Actions → Variables."
+            exit 1
+          fi
+
+          url="${RENDER_URL%/}/health"
+          echo "Pinging $url (a cold start can take up to ~60s)…"
+
+          code=$(curl -sS -o /tmp/health.txt -w '%{http_code}' \
+            --retry 3 --retry-delay 10 --retry-all-errors \
+            --max-time 90 "$url" || true)
+
+          echo "HTTP status: ${code:-<no response>}"
+          echo "Body:"
+          cat /tmp/health.txt 2>/dev/null || true
+          echo
+
+          if [ "${code:-0}" -lt 200 ] || [ "${code:-0}" -ge 300 ]; then
+            echo "::error::Health check failed (HTTP ${code:-none})."
+            exit 1
+          fi
+
+          echo "OK — service is awake."
