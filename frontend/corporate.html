@@ -7,6 +7,7 @@
   <meta name="description" content="Corporate gift hampers from 50 units. Custom bespoke hampers designed around your brand, occasion, and executive recipients. Festivals, milestones, leadership summits, and client appreciation."/>
   <meta name="theme-color" content="#FAF7F2"/>
   <link rel="icon" type="image/png" href="/assets/opulence-mark.png"/>
+  <script src="js/config.js"></script>
 
   <!-- Google Fonts: Cormorant Garamond, DM Serif Display, DM Sans, Space Grotesk & Material Symbols -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -785,9 +786,7 @@
       link.addEventListener('click', closeMobileMenu);
     });
 
-    const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port !== '8000'
-      ? 'http://127.0.0.1:8000'
-      : window.location.origin;
+    const API_BASE = window.OPULENCE_API_BASE;
 
     /* ---------------- Reference File Upload & Preview Logic ---------------- */
     let selectedModalFiles = [];
@@ -1173,9 +1172,7 @@
   <script>
     (function(){
       try {
-        var API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port !== '8000'
-          ? 'http://127.0.0.1:8000'
-          : window.location.origin;
+        var API_BASE = window.OPULENCE_API_BASE;
         fetch(API_BASE + '/api/gallery').then(function(r){return r.json();}).then(function(json){
           if(!json.success || !Array.isArray(json.data)) return;
           var grid = document.getElementById('corporate-gallery-grid');

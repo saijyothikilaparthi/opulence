@@ -7,6 +7,7 @@
   <meta name="description" content="A single luxury hamper designed exclusively for one person. Milestone birthdays, wedding anniversaries, baby showers and personal gratitude. Tell us about them, and our atelier designs a hamper that could only be theirs."/>
   <meta name="theme-color" content="#FAF7F2"/>
   <link rel="icon" type="image/png" href="/assets/opulence-mark.png"/>
+  <script src="js/config.js"></script>
 
   <!-- Google Fonts: Cormorant Garamond, DM Serif Display, DM Sans, Space Grotesk & Material Symbols -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -747,9 +748,7 @@
       link.addEventListener('click', closeMobileMenu);
     });
 
-    const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port !== '8000'
-      ? 'http://127.0.0.1:8000'
-      : window.location.origin;
+    const API_BASE = window.OPULENCE_API_BASE;
 
     /* ---------------- Reference File Upload & Preview Logic ---------------- */
     let selectedModalFiles = [];
@@ -1135,9 +1134,7 @@
   <script>
     (function(){
       try {
-        var API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port !== '8000'
-          ? 'http://127.0.0.1:8000'
-          : window.location.origin;
+        var API_BASE = window.OPULENCE_API_BASE;
         fetch(API_BASE + '/api/gallery').then(function(r){return r.json();}).then(function(json){
           if(!json.success || !Array.isArray(json.data)) return;
           var grid = document.getElementById('individual-gallery-grid');
